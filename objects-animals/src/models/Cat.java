@@ -9,10 +9,14 @@ public class Cat extends Animal {
         this.color = color;
     }
 
-    // オーバーライド
-    @Override
+    // インターフェイスメソッド
     public void speak() {
-        System.out.println(getName() + "（" + color + "色）: ニャーニャー！");
+        System.out.println(getName() + "：ニャーニャー！");
+    }
+
+    // オーバーライドメソッド
+    public void showInfo() {
+        System.out.println("名前: " + getName() + " | 年齢: " + getAge() + "歳 | 毛色: " + color);
     }
 
     // 独自メソッド

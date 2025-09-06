@@ -3,20 +3,20 @@ package main;
 import interfaces.Speakable;
 import models.Dog;
 import models.Cat;
-import models.Animal;
 
 public class Main {
     public static void main(String[] args) {
-        // インターフェースで扱う（ポリモーフィズム）
+        // インターフェースの動作確認
         Speakable animal1 = new Dog("ポチ", 3, "柴犬");
         Speakable animal2 = new Cat("ミケ", 2, "三毛");
 
-        animal1.speak(); // Dog版のspeak()
-        animal2.speak(); // Cat版のspeak()
+        animal1.speak();
+        animal2.speak();
 
         System.out.println("--------------------");
 
-        // キャストしてDogの独自メソッドを使う
+        // 継承先クラスの動作確認
+        // - 強制的に継承先クラスへの型変換を行う
         Dog dog = (Dog) animal1;
         dog.showInfo();
         dog.fetch();
@@ -27,19 +27,6 @@ public class Main {
         Cat cat = (Cat) animal2;
         cat.showInfo();
         cat.scratch();
-
-        System.out.println("--------------------");
-
-        // ★ ポリモーフィズムの応用：リストでまとめて扱う
-        Animal[] animals = {
-            new Dog("ジョン", 5, "ゴールデンレトリバー"),
-            new Cat("タマ", 4, "黒")
-        };
-
-        for (Animal a : animals) {
-            a.showInfo();
-            a.speak(); // 実際にはDog版かCat版が呼ばれる
-        }
     }
 }
 

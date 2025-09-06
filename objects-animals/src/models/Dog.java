@@ -9,12 +9,15 @@ public class Dog extends Animal {
         this.breed = breed;
     }
 
-    // オーバーライド
-    @Override
+    // インターフェイスメソッド
     public void speak() {
-        System.out.println(getName() + "（" + breed + "）: ワンワン！");
+        System.out.println(getName() + "：ワンワン！");
     }
 
+    // オーバーライドメソッド
+    public void showInfo() {
+        System.out.println("名前: " + getName() + " | 年齢: " + getAge() + "歳 | 犬種: " + breed);
+    }
     // 独自メソッド
     public void fetch() {
         System.out.println(getName() + "はボールを取ってきた！");

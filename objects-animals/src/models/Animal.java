@@ -26,8 +26,7 @@ public abstract class Animal implements Speakable {
         System.out.println("名前: " + name + " | 年齢: " + age + "歳");
     }
 
-    // インターフェースの基本動作（デフォルト）
-    @Override
+    // インターフェースの基本動作
     public void speak() {
         System.out.println(name + "が鳴いている！");
     }
